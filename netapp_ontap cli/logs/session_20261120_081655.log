@@ -1,0 +1,1664 @@
+=~=~=~=~=~=~=~=~=~=~=~= ontap-sim log 2026.11.20 08:16:55
+=~=~=~=~=~=~=~=~=~=~=~=
+
+login: admin
+Password:
+******************************************************
+* This is a serial console session. Output from this *
+* session is mirrored on the SP console session.     *
+******************************************************
+FAS8300::> lab start 45
+Error: command failed: Lab "45" does not exist. Use "lab list".
+FAS8300::> lab start 4
+[LAB 4] 용량 부족 대응   (영역: 용량)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: CATANAS(96%) 볼륨을 확장한다.
+상황: aggr0 95%, aggr2 90%, CATANAS 96%.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage disk show
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.0.0                1.63TB     0   0 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.0.1                1.63TB     0   1 SAS     aggregate   aggr1            FAS8300-01
+1.0.2                1.63TB     0   2 SAS     spare       Pool0            FAS8300-01
+1.0.3                1.63TB     0   3 SAS     aggregate   aggr1            FAS8300-01
+1.0.4                1.63TB     0   4 SAS     aggregate   aggr1            FAS8300-01
+1.0.5                1.63TB     0   5 SAS     aggregate   aggr1            FAS8300-01
+1.0.6                1.63TB     0   6 SAS     aggregate   aggr1            FAS8300-01
+1.0.7                1.63TB     0   7 SAS     aggregate   aggr1            FAS8300-01
+1.0.8                1.63TB     0   8 SAS     aggregate   aggr1            FAS8300-01
+1.0.9                1.63TB     0   9 SAS     aggregate   aggr1            FAS8300-01
+1.0.10               1.63TB     0  10 SAS     aggregate   aggr1            FAS8300-01
+1.0.11               1.63TB     0  11 SAS     aggregate   aggr1            FAS8300-01
+1.0.12               1.63TB     0  12 SAS     aggregate   aggr1            FAS8300-01
+1.0.13               1.63TB     0  13 SAS     aggregate   aggr1            FAS8300-01
+1.0.14               1.63TB     0  14 SAS     aggregate   aggr1            FAS8300-01
+1.0.15               1.63TB     0  15 SAS     aggregate   aggr1            FAS8300-01
+1.0.16               1.63TB     0  16 SAS     aggregate   aggr1            FAS8300-01
+1.0.17               1.63TB     0  17 SAS     aggregate   aggr1            FAS8300-01
+1.0.18               1.63TB     0  18 SAS     aggregate   aggr1            FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0            FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0            FAS8300-01
+1.0.21               1.63TB     0  21 SAS     aggregate   aggr1            FAS8300-01
+1.0.22               1.63TB     0  22 SAS     aggregate   aggr1            FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0            FAS8300-01
+1.1.0                1.63TB     1   0 SAS     aggregate   aggr1            FAS8300-01
+1.1.1                1.63TB     1   1 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.2                1.63TB     1   2 SAS     aggregate   aggr1            FAS8300-01
+1.1.3                1.63TB     1   3 SAS     aggregate   aggr1            FAS8300-01
+1.1.4                1.63TB     1   4 SAS     aggregate   aggr1            FAS8300-01
+1.1.5                1.63TB     1   5 SAS     aggregate   aggr1            FAS8300-01
+1.1.6                1.63TB     1   6 SAS     aggregate   aggr1            FAS8300-01
+1.1.7                1.63TB     1   7 SAS     aggregate   aggr1            FAS8300-01
+1.1.8                1.63TB     1   8 SAS     aggregate   aggr1            FAS8300-01
+1.1.9                1.63TB     1   9 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.10               1.63TB     1  10 SAS     aggregate   aggr1            FAS8300-01
+1.1.11               1.63TB     1  11 SAS     aggregate   aggr1            FAS8300-01
+1.1.12               1.63TB     1  12 SAS     aggregate   aggr2            FAS8300-02
+1.1.13               1.63TB     1  13 SAS     aggregate   aggr2            FAS8300-02
+1.1.14               1.63TB     1  14 SAS     aggregate   aggr2            FAS8300-02
+1.1.15               1.63TB     1  15 SAS     aggregate   aggr2            FAS8300-02
+1.1.16               1.63TB     1  16 SAS     aggregate   aggr2            FAS8300-02
+1.1.17               1.63TB     1  17 SAS     aggregate   aggr2            FAS8300-02
+1.1.18               1.63TB     1  18 SAS     aggregate   aggr2            FAS8300-02
+1.1.19               1.63TB     1  19 SAS     aggregate   aggr2            FAS8300-02
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> volume show -aggregate aggr1
+Vserver    Volume             Aggregate    State   Type      Size Available Used%
+---------- ------------------ ------------ ------- ---- --------- --------- -----
+NAS        ADMINNAS           aggr1        online  RW       480GB     178GB   62%
+NAS        ADMINNAS_clone_273 aggr1        online  RW       480GB     233GB   51%
+NAS        ADMINNAS_clone_959 aggr1        online  RW       480GB     229GB   52%
+NAS        APP_BAK1           aggr1        online  RW      1.86TB    1003GB   47%
+NAS        CALLWAS            aggr1        online  RW       540GB     147GB   72%
+NAS        CATANAS            aggr1        online  RW      5.76TB     197GB   96%
+NAS        CFSource1          aggr1        online  RW       190GB     169GB   11%
+NAS        DANAS              aggr1        online  RW       200GB     121GB   39%
+NAS        NAS_root           aggr1        online  RW         0GB       0GB    0%
+9 entries were displayed.
+FAS8300::> volume size -vserver NAS -volume CATANAS -new-size +500g
+vol size: Volume "NAS:CATANAS" size set to 6400g.
+FAS8300::> volume show -volume CATANAS
+Vserver    Volume       Aggregate    State   Type      Size Available Used%
+---------- ------------ ------------ ------- ---- --------- --------- -----
+NAS        CATANAS      aggr1        online  RW      6.25TB     697GB   89%
+1 entry was displayed.
+FAS8300::> storage aggregate add-disks -aggregate aggr1 -diskcount 2
+Disks would be added to aggregate "aggr1" on node "FAS8300-01":
+  1.0.2, 1.0.19
+Do you want to continue? {y|n}: y
+FAS8300::> storage aggregate show -node FAS8300-01
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr1             43.98TB    7.99TB   82% online       9 FAS8300-01       raid_dp, normal
+2 entries were displayed.
+FAS8300::> set diag
+Warning: These diagnostic commands are for use by NetApp personnel only.
+Do you want to continue? {y|n}: y
+FAS8300::*> debug sim full-volume -volume DEVCI -percent 98
+Error: "full-volume" is not a recognized command
+FAS8300::*> debug sim fill-volume -volume DEVCI -percent 98
+Volume DEVCI is now 98% full.
+FAS8300::*> set admin
+FAS8300::> volume show -volume DEVCI
+Vserver    Volume       Aggregate    State   Type      Size Available Used%
+---------- ------------ ------------ ------- ---- --------- --------- -----
+NAS        DEVCI        aggr2        online  RW       500GB      10GB   98%
+1 entry was displayed.
+FAS8300::> volume size -vserver NAS -volume DEVCI -new-size +200g
+vol size: Volume "NAS:DEVCI" size set to 700g.
+FAS8300::> volume show -volume DEVCI
+Vserver    Volume       Aggregate    State   Type      Size Available Used%
+---------- ------------ ------------ ------- ---- --------- --------- -----
+NAS        DEVCI        aggr2        online  RW       700GB     210GB   70%
+1 entry was displayed.
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             43.98TB    7.99TB   82% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.77TB   91% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> volume show -aggregate aggr1
+Vserver    Volume             Aggregate    State   Type      Size Available Used%
+---------- ------------------ ------------ ------- ---- --------- --------- -----
+NAS        ADMINNAS           aggr1        online  RW       480GB     178GB   62%
+NAS        ADMINNAS_clone_273 aggr1        online  RW       480GB     233GB   51%
+NAS        ADMINNAS_clone_959 aggr1        online  RW       480GB     229GB   52%
+NAS        APP_BAK1           aggr1        online  RW      1.86TB    1003GB   47%
+NAS        CALLWAS            aggr1        online  RW       540GB     147GB   72%
+NAS        CATANAS            aggr1        online  RW      6.25TB     697GB   89%
+NAS        CFSource1          aggr1        online  RW       190GB     169GB   11%
+NAS        DANAS              aggr1        online  RW       200GB     121GB   39%
+NAS        NAS_root           aggr1        online  RW         0GB       0GB    0%
+9 entries were displayed.
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             43.98TB    7.99TB   82% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.77TB   91% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> storage disk show -container-type spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+5 entries were displayed.
+FAS8300::> storage aggregate show -aggregate aggr1 -instance
+Error: invalid argument "-instance"
+FAS8300::> storage raid-group show -aggregate aggr1
+Error: "raid-group" is not a recognized command
+FAS8300::> lab start 4
+[LAB 4] 용량 부족 대응   (영역: 용량)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: CATANAS(96%) 볼륨을 확장한다.
+상황: aggr0 95%, aggr2 90%, CATANAS 96%.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage disk show -container-type spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+7 entries were displayed.
+FAS8300::> storage aggregate add-disks -aggregate aggr1 -diskcount 2
+Disks would be added to aggregate "aggr1" on node "FAS8300-01":
+  1.0.2, 1.0.19
+Do you want to continue? {y|n}: y
+FAS8300::> storage disk show -container-type spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+5 entries were displayed.
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             43.98TB    8.48TB   81% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> lab start 5
+[LAB 5] LIF 홈 이탈 복구   (영역: 네트워크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: N2_cloud 를 홈으로 되돌린다.
+상황: N2_cloud Is Home=false.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> network interface revert -vserver NAS -lif N2_cloud
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-02    a0b     true
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> lab check
+Criterion        Result
+---------------- ------
+N2_cloud 홈 복귀 PASS
+RESULT: LAB 5 COMPLETE (힌트 사용 0회)
+FAS8300::> lab start 5
+[LAB 5] LIF 홈 이탈 복구   (영역: 네트워크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: N2_cloud 를 홈으로 되돌린다.
+상황: N2_cloud Is Home=false.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage disk show
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.0.0                1.63TB     0   0 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.0.1                1.63TB     0   1 SAS     aggregate   aggr1            FAS8300-01
+1.0.2                1.63TB     0   2 SAS     spare       Pool0            FAS8300-01
+1.0.3                1.63TB     0   3 SAS     aggregate   aggr1            FAS8300-01
+1.0.4                1.63TB     0   4 SAS     aggregate   aggr1            FAS8300-01
+1.0.5                1.63TB     0   5 SAS     aggregate   aggr1            FAS8300-01
+1.0.6                1.63TB     0   6 SAS     aggregate   aggr1            FAS8300-01
+1.0.7                1.63TB     0   7 SAS     aggregate   aggr1            FAS8300-01
+1.0.8                1.63TB     0   8 SAS     aggregate   aggr1            FAS8300-01
+1.0.9                1.63TB     0   9 SAS     aggregate   aggr1            FAS8300-01
+1.0.10               1.63TB     0  10 SAS     aggregate   aggr1            FAS8300-01
+1.0.11               1.63TB     0  11 SAS     aggregate   aggr1            FAS8300-01
+1.0.12               1.63TB     0  12 SAS     aggregate   aggr1            FAS8300-01
+1.0.13               1.63TB     0  13 SAS     aggregate   aggr1            FAS8300-01
+1.0.14               1.63TB     0  14 SAS     aggregate   aggr1            FAS8300-01
+1.0.15               1.63TB     0  15 SAS     aggregate   aggr1            FAS8300-01
+1.0.16               1.63TB     0  16 SAS     aggregate   aggr1            FAS8300-01
+1.0.17               1.63TB     0  17 SAS     aggregate   aggr1            FAS8300-01
+1.0.18               1.63TB     0  18 SAS     aggregate   aggr1            FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0            FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0            FAS8300-01
+1.0.21               1.63TB     0  21 SAS     aggregate   aggr1            FAS8300-01
+1.0.22               1.63TB     0  22 SAS     aggregate   aggr1            FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0            FAS8300-01
+1.1.0                1.63TB     1   0 SAS     aggregate   aggr1            FAS8300-01
+1.1.1                1.63TB     1   1 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.2                1.63TB     1   2 SAS     aggregate   aggr1            FAS8300-01
+1.1.3                1.63TB     1   3 SAS     aggregate   aggr1            FAS8300-01
+1.1.4                1.63TB     1   4 SAS     aggregate   aggr1            FAS8300-01
+1.1.5                1.63TB     1   5 SAS     aggregate   aggr1            FAS8300-01
+1.1.6                1.63TB     1   6 SAS     aggregate   aggr1            FAS8300-01
+1.1.7                1.63TB     1   7 SAS     aggregate   aggr1            FAS8300-01
+1.1.8                1.63TB     1   8 SAS     aggregate   aggr1            FAS8300-01
+1.1.9                1.63TB     1   9 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.10               1.63TB     1  10 SAS     aggregate   aggr1            FAS8300-01
+1.1.11               1.63TB     1  11 SAS     aggregate   aggr1            FAS8300-01
+1.1.12               1.63TB     1  12 SAS     aggregate   aggr2            FAS8300-02
+1.1.13               1.63TB     1  13 SAS     aggregate   aggr2            FAS8300-02
+1.1.14               1.63TB     1  14 SAS     aggregate   aggr2            FAS8300-02
+1.1.15               1.63TB     1  15 SAS     aggregate   aggr2            FAS8300-02
+1.1.16               1.63TB     1  16 SAS     aggregate   aggr2            FAS8300-02
+1.1.17               1.63TB     1  17 SAS     aggregate   aggr2            FAS8300-02
+1.1.18               1.63TB     1  18 SAS     aggregate   aggr2            FAS8300-02
+1.1.19               1.63TB     1  19 SAS     aggregate   aggr2            FAS8300-02
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> cluster ha show
+High Availability Configured: true
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> storage disk show -container-type spare|unassigned|broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage disk show
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.0.0                1.63TB     0   0 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.0.1                1.63TB     0   1 SAS     aggregate   aggr1            FAS8300-01
+1.0.2                1.63TB     0   2 SAS     spare       Pool0            FAS8300-01
+1.0.3                1.63TB     0   3 SAS     aggregate   aggr1            FAS8300-01
+1.0.4                1.63TB     0   4 SAS     aggregate   aggr1            FAS8300-01
+1.0.5                1.63TB     0   5 SAS     aggregate   aggr1            FAS8300-01
+1.0.6                1.63TB     0   6 SAS     aggregate   aggr1            FAS8300-01
+1.0.7                1.63TB     0   7 SAS     aggregate   aggr1            FAS8300-01
+1.0.8                1.63TB     0   8 SAS     aggregate   aggr1            FAS8300-01
+1.0.9                1.63TB     0   9 SAS     aggregate   aggr1            FAS8300-01
+1.0.10               1.63TB     0  10 SAS     aggregate   aggr1            FAS8300-01
+1.0.11               1.63TB     0  11 SAS     aggregate   aggr1            FAS8300-01
+1.0.12               1.63TB     0  12 SAS     aggregate   aggr1            FAS8300-01
+1.0.13               1.63TB     0  13 SAS     aggregate   aggr1            FAS8300-01
+1.0.14               1.63TB     0  14 SAS     aggregate   aggr1            FAS8300-01
+1.0.15               1.63TB     0  15 SAS     aggregate   aggr1            FAS8300-01
+1.0.16               1.63TB     0  16 SAS     aggregate   aggr1            FAS8300-01
+1.0.17               1.63TB     0  17 SAS     aggregate   aggr1            FAS8300-01
+1.0.18               1.63TB     0  18 SAS     aggregate   aggr1            FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0            FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0            FAS8300-01
+1.0.21               1.63TB     0  21 SAS     aggregate   aggr1            FAS8300-01
+1.0.22               1.63TB     0  22 SAS     aggregate   aggr1            FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0            FAS8300-01
+1.1.0                1.63TB     1   0 SAS     aggregate   aggr1            FAS8300-01
+1.1.1                1.63TB     1   1 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.2                1.63TB     1   2 SAS     aggregate   aggr1            FAS8300-01
+1.1.3                1.63TB     1   3 SAS     aggregate   aggr1            FAS8300-01
+1.1.4                1.63TB     1   4 SAS     aggregate   aggr1            FAS8300-01
+1.1.5                1.63TB     1   5 SAS     aggregate   aggr1            FAS8300-01
+1.1.6                1.63TB     1   6 SAS     aggregate   aggr1            FAS8300-01
+1.1.7                1.63TB     1   7 SAS     aggregate   aggr1            FAS8300-01
+1.1.8                1.63TB     1   8 SAS     aggregate   aggr1            FAS8300-01
+1.1.9                1.63TB     1   9 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.10               1.63TB     1  10 SAS     aggregate   aggr1            FAS8300-01
+1.1.11               1.63TB     1  11 SAS     aggregate   aggr1            FAS8300-01
+1.1.12               1.63TB     1  12 SAS     aggregate   aggr2            FAS8300-02
+1.1.13               1.63TB     1  13 SAS     aggregate   aggr2            FAS8300-02
+1.1.14               1.63TB     1  14 SAS     aggregate   aggr2            FAS8300-02
+1.1.15               1.63TB     1  15 SAS     aggregate   aggr2            FAS8300-02
+1.1.16               1.63TB     1  16 SAS     aggregate   aggr2            FAS8300-02
+1.1.17               1.63TB     1  17 SAS     aggregate   aggr2            FAS8300-02
+1.1.18               1.63TB     1  18 SAS     aggregate   aggr2            FAS8300-02
+1.1.19               1.63TB     1  19 SAS     aggregate   aggr2            FAS8300-02
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.1.20               1.63TB     1  20 SAS     aggregate   aggr2            FAS8300-02
+1.1.21               1.63TB     1  21 SAS     aggregate   aggr2            FAS8300-02
+1.1.22               1.63TB     1  22 SAS     aggregate   aggr2            FAS8300-02
+1.1.23               1.63TB     1  23 SAS     aggregate   aggr2            FAS8300-02
+1.2.0                1.63TB     2   0 SAS     aggregate   aggr0_FAS8300_02 FAS8300-02
+1.2.1                     -     2   1 SAS     unassigned  -                -
+1.2.2                1.63TB     2   2 SAS     aggregate   aggr0_FAS8300_02 FAS8300-02
+1.2.3                1.63TB     2   3 SAS     aggregate   aggr2            FAS8300-02
+1.2.4                1.63TB     2   4 SAS     aggregate   aggr2            FAS8300-02
+1.2.5                1.63TB     2   5 SAS     aggregate   aggr2            FAS8300-02
+1.2.6                1.63TB     2   6 SAS     aggregate   aggr2            FAS8300-02
+1.2.7                1.63TB     2   7 SAS     aggregate   aggr2            FAS8300-02
+1.2.8                1.63TB     2   8 SAS     aggregate   aggr2            FAS8300-02
+1.2.9                1.63TB     2   9 SAS     aggregate   aggr2            FAS8300-02
+1.2.10               1.63TB     2  10 SAS     aggregate   aggr2            FAS8300-02
+1.2.11               1.63TB     2  11 SAS     aggregate   aggr2            FAS8300-02
+1.2.12               1.63TB     2  12 SAS     aggregate   aggr2            FAS8300-02
+1.2.13               1.63TB     2  13 SAS     aggregate   aggr2            FAS8300-02
+1.2.14               1.63TB     2  14 SAS     aggregate   aggr2            FAS8300-02
+1.2.15               1.63TB     2  15 SAS     aggregate   aggr2            FAS8300-02
+1.2.16               1.63TB     2  16 SAS     aggregate   aggr0_FAS8300_02 FAS8300-02
+1.2.17               1.63TB     2  17 SAS     aggregate   aggr2            FAS8300-02
+1.2.18               1.63TB     2  18 SAS     aggregate   aggr2            FAS8300-02
+1.2.19               1.63TB     2  19 SAS     aggregate   aggr2            FAS8300-02
+1.2.20               1.63TB     2  20 SAS     aggregate   aggr2            FAS8300-02
+1.2.21               1.63TB     2  21 SAS     spare       Pool0            FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0            FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0            FAS8300-02
+1.3.0                1.63TB     3   0 SAS     aggregate   aggr2            FAS8300-02
+1.3.1                1.63TB     3   1 SAS     aggregate   aggr2            FAS8300-02
+1.3.2                1.63TB     3   2 SAS     aggregate   aggr2            FAS8300-02
+1.3.3                1.63TB     3   3 SAS     aggregate   aggr2            FAS8300-02
+1.3.4                1.63TB     3   4 SAS     aggregate   aggr2            FAS8300-02
+1.3.5                1.63TB     3   5 SAS     aggregate   aggr2            FAS8300-02
+78 entries were displayed.
+FAS8300::> storage disk assign -disk 1.2.1 -owner FAS8300-02
+FAS8300::> storage disk show -container-type spare|unassigned|broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                1.63TB     2   1 SAS     spare       Pool0     FAS8300-02
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage aggregate show -aggregate aggr2
+Aggregate     Size Available Used% State    #Vols Nodes            RAID Status
+--------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr2      41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+1 entry was displayed.
+FAS8300::> storage aggregate show -aggregate aggr1
+Aggregate     Size Available Used% State    #Vols Nodes            RAID Status
+--------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr1      41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+1 entry was displayed.
+FAS8300::> storage disk show
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.0.0                1.63TB     0   0 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.0.1                1.63TB     0   1 SAS     aggregate   aggr1            FAS8300-01
+1.0.2                1.63TB     0   2 SAS     spare       Pool0            FAS8300-01
+1.0.3                1.63TB     0   3 SAS     aggregate   aggr1            FAS8300-01
+1.0.4                1.63TB     0   4 SAS     aggregate   aggr1            FAS8300-01
+1.0.5                1.63TB     0   5 SAS     aggregate   aggr1            FAS8300-01
+1.0.6                1.63TB     0   6 SAS     aggregate   aggr1            FAS8300-01
+1.0.7                1.63TB     0   7 SAS     aggregate   aggr1            FAS8300-01
+1.0.8                1.63TB     0   8 SAS     aggregate   aggr1            FAS8300-01
+1.0.9                1.63TB     0   9 SAS     aggregate   aggr1            FAS8300-01
+1.0.10               1.63TB     0  10 SAS     aggregate   aggr1            FAS8300-01
+1.0.11               1.63TB     0  11 SAS     aggregate   aggr1            FAS8300-01
+1.0.12               1.63TB     0  12 SAS     aggregate   aggr1            FAS8300-01
+1.0.13               1.63TB     0  13 SAS     aggregate   aggr1            FAS8300-01
+1.0.14               1.63TB     0  14 SAS     aggregate   aggr1            FAS8300-01
+1.0.15               1.63TB     0  15 SAS     aggregate   aggr1            FAS8300-01
+1.0.16               1.63TB     0  16 SAS     aggregate   aggr1            FAS8300-01
+1.0.17               1.63TB     0  17 SAS     aggregate   aggr1            FAS8300-01
+1.0.18               1.63TB     0  18 SAS     aggregate   aggr1            FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0            FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0            FAS8300-01
+1.0.21               1.63TB     0  21 SAS     aggregate   aggr1            FAS8300-01
+1.0.22               1.63TB     0  22 SAS     aggregate   aggr1            FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0            FAS8300-01
+1.1.0                1.63TB     1   0 SAS     aggregate   aggr1            FAS8300-01
+1.1.1                1.63TB     1   1 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.2                1.63TB     1   2 SAS     aggregate   aggr1            FAS8300-01
+1.1.3                1.63TB     1   3 SAS     aggregate   aggr1            FAS8300-01
+1.1.4                1.63TB     1   4 SAS     aggregate   aggr1            FAS8300-01
+1.1.5                1.63TB     1   5 SAS     aggregate   aggr1            FAS8300-01
+1.1.6                1.63TB     1   6 SAS     aggregate   aggr1            FAS8300-01
+1.1.7                1.63TB     1   7 SAS     aggregate   aggr1            FAS8300-01
+1.1.8                1.63TB     1   8 SAS     aggregate   aggr1            FAS8300-01
+1.1.9                1.63TB     1   9 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.10               1.63TB     1  10 SAS     aggregate   aggr1            FAS8300-01
+1.1.11               1.63TB     1  11 SAS     aggregate   aggr1            FAS8300-01
+1.1.12               1.63TB     1  12 SAS     aggregate   aggr2            FAS8300-02
+1.1.13               1.63TB     1  13 SAS     aggregate   aggr2            FAS8300-02
+1.1.14               1.63TB     1  14 SAS     aggregate   aggr2            FAS8300-02
+1.1.15               1.63TB     1  15 SAS     aggregate   aggr2            FAS8300-02
+1.1.16               1.63TB     1  16 SAS     aggregate   aggr2            FAS8300-02
+1.1.17               1.63TB     1  17 SAS     aggregate   aggr2            FAS8300-02
+1.1.18               1.63TB     1  18 SAS     aggregate   aggr2            FAS8300-02
+1.1.19               1.63TB     1  19 SAS     aggregate   aggr2            FAS8300-02
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.1.20               1.63TB     1  20 SAS     aggregate   aggr2            FAS8300-02
+1.1.21               1.63TB     1  21 SAS     aggregate   aggr2            FAS8300-02
+1.1.22               1.63TB     1  22 SAS     aggregate   aggr2            FAS8300-02
+1.1.23               1.63TB     1  23 SAS     aggregate   aggr2            FAS8300-02
+1.2.0                1.63TB     2   0 SAS     aggregate   aggr0_FAS8300_02 FAS8300-02
+1.2.1                1.63TB     2   1 SAS     spare       Pool0            FAS8300-02
+1.2.2                1.63TB     2   2 SAS     aggregate   aggr0_FAS8300_02 FAS8300-02
+1.2.3                1.63TB     2   3 SAS     aggregate   aggr2            FAS8300-02
+1.2.4                1.63TB     2   4 SAS     aggregate   aggr2            FAS8300-02
+1.2.5                1.63TB     2   5 SAS     aggregate   aggr2            FAS8300-02
+1.2.6                1.63TB     2   6 SAS     aggregate   aggr2            FAS8300-02
+1.2.7                1.63TB     2   7 SAS     aggregate   aggr2            FAS8300-02
+1.2.8                1.63TB     2   8 SAS     aggregate   aggr2            FAS8300-02
+1.2.9                1.63TB     2   9 SAS     aggregate   aggr2            FAS8300-02
+1.2.10               1.63TB     2  10 SAS     aggregate   aggr2            FAS8300-02
+1.2.11               1.63TB     2  11 SAS     aggregate   aggr2            FAS8300-02
+1.2.12               1.63TB     2  12 SAS     aggregate   aggr2            FAS8300-02
+1.2.13               1.63TB     2  13 SAS     aggregate   aggr2            FAS8300-02
+1.2.14               1.63TB     2  14 SAS     aggregate   aggr2            FAS8300-02
+1.2.15               1.63TB     2  15 SAS     aggregate   aggr2            FAS8300-02
+1.2.16               1.63TB     2  16 SAS     aggregate   aggr0_FAS8300_02 FAS8300-02
+1.2.17               1.63TB     2  17 SAS     aggregate   aggr2            FAS8300-02
+1.2.18               1.63TB     2  18 SAS     aggregate   aggr2            FAS8300-02
+1.2.19               1.63TB     2  19 SAS     aggregate   aggr2            FAS8300-02
+1.2.20               1.63TB     2  20 SAS     aggregate   aggr2            FAS8300-02
+1.2.21               1.63TB     2  21 SAS     spare       Pool0            FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0            FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0            FAS8300-02
+1.3.0                1.63TB     3   0 SAS     aggregate   aggr2            FAS8300-02
+1.3.1                1.63TB     3   1 SAS     aggregate   aggr2            FAS8300-02
+1.3.2                1.63TB     3   2 SAS     aggregate   aggr2            FAS8300-02
+1.3.3                1.63TB     3   3 SAS     aggregate   aggr2            FAS8300-02
+1.3.4                1.63TB     3   4 SAS     aggregate   aggr2            FAS8300-02
+1.3.5                1.63TB     3   5 SAS     aggregate   aggr2            FAS8300-02
+78 entries were displayed.
+FAS8300::> lab start 5
+[LAB 5] LIF 홈 이탈 복구   (영역: 네트워크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: N2_cloud 를 홈으로 되돌린다.
+상황: N2_cloud Is Home=false.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage aggregate show -aggregate aggr2
+Aggregate     Size Available Used% State    #Vols Nodes            RAID Status
+--------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr2      41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+1 entry was displayed.
+FAS8300::> storage disk show -container-type spare|unassigned|broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage disk assign -disk 1.2.1 -owner FAS8300-02
+FAS8300::> storage disk show -container-type spare|unassigned|broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                1.63TB     2   1 SAS     spare       Pool0     FAS8300-02
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage aggregate show -aggregate aggr2
+Aggregate     Size Available Used% State    #Vols Nodes            RAID Status
+--------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr2      41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+1 entry was displayed.
+FAS8300::> network interface show =vserver NAS
+Error: invalid argument "=vserver"
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> network interface revert -vserver NAS -lif N2_cloud
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-02    a0b     true
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> lab start 4
+[LAB 4] 용량 부족 대응   (영역: 용량)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: CATANAS(96%) 볼륨을 확장한다.
+상황: aggr0 95%, aggr2 90%, CATANAS 96%.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> volume show -aggregate aggr1
+Vserver    Volume             Aggregate    State   Type      Size Available Used%
+---------- ------------------ ------------ ------- ---- --------- --------- -----
+NAS        ADMINNAS           aggr1        online  RW       480GB     178GB   62%
+NAS        ADMINNAS_clone_273 aggr1        online  RW       480GB     233GB   51%
+NAS        ADMINNAS_clone_959 aggr1        online  RW       480GB     229GB   52%
+NAS        APP_BAK1           aggr1        online  RW      1.86TB    1003GB   47%
+NAS        CALLWAS            aggr1        online  RW       540GB     147GB   72%
+NAS        CATANAS            aggr1        online  RW      5.76TB     197GB   96%
+NAS        CFSource1          aggr1        online  RW       190GB     169GB   11%
+NAS        DANAS              aggr1        online  RW       200GB     121GB   39%
+NAS        NAS_root           aggr1        online  RW         0GB       0GB    0%
+9 entries were displayed.
+FAS8300::> 
+FAS8300::> # 3. CATANAS 볼륨 논리 크기를 500GB 증설
+Error: "#" is not a recognized command
+FAS8300::> #    -> aggr1 Available(예: 5.68TB)에 여력이 있을 때 진행 (볼륨 한도만 늘리고 실제 쓰기 공간은 데이터 증가분에 맞춰 소모)
+Error: "#" is not a recognized command
+FAS8300::> volume size -vserver NAS -volume CATANAS -new-size +500g
+vol size: Volume "NAS:CATANAS" size set to 6400g.
+FAS8300::> 
+FAS8300::> # 4. CATANAS 볼륨 증설 결과(Size, Available, Used%) 확인
+Error: "#" is not a recognized command
+FAS8300::> volume show -volume CATANAS
+Vserver    Volume       Aggregate    State   Type      Size Available Used%
+---------- ------------ ------------ ------- ---- --------- --------- -----
+NAS        CATANAS      aggr1        online  RW      6.25TB     697GB   89%
+1 entry was displayed.
+FAS8300::> 
+FAS8300::> # 5. 현재 spare 디스크 목록과 개수 확인 (노드별, 풀별 확인)
+Error: "#" is not a recognized command
+FAS8300::> storage disk show -container-type spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+7 entries were displayed.
+FAS8300::> # 5-1. 대기 중이던 spare 디스크 2개를 aggr1 애그리게이트에 편입해 물리 용량 확장
+Error: "#" is not a recognized command
+FAS8300::> #    -> spare 풀에서 aggr1 멤버로 할당되며, 이후 남은 spare 개수와 RAID 구성도 함께 고려해야 함
+Error: "#" is not a recognized command
+FAS8300::> storage aggregate add-disks -aggregate aggr1 -diskcount 2
+Disks would be added to aggregate "aggr1" on node "FAS8300-01":
+  1.0.2, 1.0.19
+Do you want to continue? {y|n}: 
+FAS8300::> # 6. FAS8300-01 노드 소속 애그리게이트의 변경된 총용량·여유 공간·상태 최종 확인
+Error: "#" is not a recognized command
+FAS8300::> storage aggregate show -node FAS8300-01
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr1             41.18TB    5.19TB   87% online       9 FAS8300-01       raid_dp, normal
+2 entries were displayed.
+FAS8300::> volume size -vserver NAS -volume CATANAS -new-size 100g 
+Error: command failed: New size 100g is smaller than used space 5703g.
+FAS8300::> lab start 6
+[LAB 6] HA takeover / giveback   (영역: HA/알림)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 노드2 점검을 위해 takeover 후 giveback 한다.
+상황: 정상 HA 상태.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> storage failover takeover -ofnode FAS8300-02
+Warning: FAS8300-02 will be taken over by FAS8300-01; client access may be briefly interrupted.
+Do you want to continue? {y|n}: y
+FAS8300::> storage failover takeover -ofnode FAS8300-02
+Error: command failed: Takeover is not possible: FAS8300-01 is not ready.
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     false    In takeover
+FAS8300-02     FAS8300-01     -        Waiting for giveback (HA mode disabled)
+2 entries were displayed.
+FAS8300::> network interface show
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+Cluster
+            FAS8300-01_clus1
+                       up/up      169.254.71.1/16    FAS8300-01    e0c     true
+            FAS8300-01_clus2
+                       up/up      169.254.120.40/16  FAS8300-01    e0d     true
+            FAS8300-02_clus1
+                       up/up      169.254.27.179/16  FAS8300-02    e0c     true
+            FAS8300-02_clus2
+                       up/up      169.254.144.20/16  FAS8300-02    e0d     true
+FAS8300
+            cluster_mgmt
+                       up/up      1.1.1.12/24        FAS8300-01    a0a     true
+            node_mgmt  up/up      1.1.1.13/24        FAS8300-01    a0a     false
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-01    a0a     false
+10 entries were displayed.
+FAS8300::> storage failover giveback -ofnode FAS8300-02
+FAS8300::> network interface show
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+Cluster
+            FAS8300-01_clus1
+                       up/up      169.254.71.1/16    FAS8300-01    e0c     true
+            FAS8300-01_clus2
+                       up/up      169.254.120.40/16  FAS8300-01    e0d     true
+            FAS8300-02_clus1
+                       up/up      169.254.27.179/16  FAS8300-02    e0c     true
+            FAS8300-02_clus2
+                       up/up      169.254.144.20/16  FAS8300-02    e0d     true
+FAS8300
+            cluster_mgmt
+                       up/up      1.1.1.12/24        FAS8300-01    a0a     true
+            node_mgmt  up/up      1.1.1.13/24        FAS8300-02    a0a     true
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+10 entries were displayed.
+FAS8300::> lab check
+Criterion     Result
+------------- ------
+takeover 수행 PASS
+giveback 완료 PASS
+HA 정상       PASS
+RESULT: LAB 6 COMPLETE (힌트 사용 0회)
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> network interface show -vservser NAS
+Error: invalid argument "-vservser"
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> network interface revert -vserver NAS -lif N2_cloud
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-02    a0b     true
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> network interface show
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+Cluster
+            FAS8300-01_clus1
+                       up/up      169.254.71.1/16    FAS8300-01    e0c     true
+            FAS8300-01_clus2
+                       up/up      169.254.120.40/16  FAS8300-01    e0d     true
+            FAS8300-02_clus1
+                       up/up      169.254.27.179/16  FAS8300-02    e0c     true
+            FAS8300-02_clus2
+                       up/up      169.254.144.20/16  FAS8300-02    e0d     true
+FAS8300
+            cluster_mgmt
+                       up/up      1.1.1.12/24        FAS8300-01    a0a     true
+            node_mgmt  up/up      1.1.1.13/24        FAS8300-02    a0a     true
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-02    a0b     true
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+10 entries were displayed.
+FAS8300::> lab start 7
+[LAB 7] 이벤트 로그 분석   (영역: 로그/보안)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: alert/error 이벤트를 필터링해 원인 단서를 찾는다.
+상황: 초기 이벤트 이력.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> event log show -severity alert
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 10:14:45 FAS8300-01       ALERT         hm.alert.raised: Alert Id =
+SPLinkDownAlert , Alerting Resource = SP Config raised by monitor controller
+11/20/2026 08:24:45 FAS8300-02       ALERT         security.invalid.login:
+Failed to authenticate login attempt to Vserver: FAS8300, username: root,
+application: ssh, client: 198.51.100.77.
+11/20/2026 07:44:45 FAS8300-02       ALERT         security.invalid.login:
+Failed to authenticate login attempt to Vserver: FAS8300, username: root,
+application: ssh, client: 198.51.100.77.
+11/20/2026 07:24:45 FAS8300-02       ALERT         security.invalid.login:
+Failed to authenticate login attempt to Vserver: FAS8300, username: root,
+application: ssh, client: 198.51.100.77.
+4 entries were displayed.
+FAS8300::> event log show -node FAS8300-02 -severity error|alert
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 10:34:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:29:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:24:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:20:45 FAS8300-02       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:19:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:14:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:09:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:04:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:59:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:54:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:49:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:44:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:39:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:34:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:29:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:24:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:19:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:14:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:09:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 09:04:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 08:59:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 08:54:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+FAS8300::> event log show -event *disk*
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 10:30:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:30:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:25:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:25:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:22:45 FAS8300-02       INFORMATIONAL unowned.disk.reminder: 1
+disks are currently unowned. Use the "disk assign" command to assign the disks
+to a system.
+11/20/2026 10:22:45 FAS8300-01       INFORMATIONAL unowned.disk.reminder: 1
+disks are currently unowned. Use the "disk assign" command to assign the disks
+to a system.
+11/20/2026 10:20:45 FAS8300-02       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:20:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:20:39 FAS8300-01       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:20:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:15:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:15:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:10:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:10:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:05:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:05:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:00:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:00:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 09:55:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 09:55:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+FAS8300::> event log show -severity alert
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 10:14:45 FAS8300-01       ALERT         hm.alert.raised: Alert Id =
+SPLinkDownAlert , Alerting Resource = SP Config raised by monitor controller
+11/20/2026 08:24:45 FAS8300-02       ALERT         security.invalid.login:
+Failed to authenticate login attempt to Vserver: FAS8300, username: root,
+application: ssh, client: 198.51.100.77.
+11/20/2026 07:44:45 FAS8300-02       ALERT         security.invalid.login:
+Failed to authenticate login attempt to Vserver: FAS8300, username: root,
+application: ssh, client: 198.51.100.77.
+11/20/2026 07:24:45 FAS8300-02       ALERT         security.invalid.login:
+Failed to authenticate login attempt to Vserver: FAS8300, username: root,
+application: ssh, client: 198.51.100.77.
+4 entries were displayed.
+FAS8300::> set diag
+Warning: These diagnostic commands are for use by NetApp personnel only.
+Do you want to continue? {y|n}: y
+FAS8300::*> event log show
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 10:34:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:33:15 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:30:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:30:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:29:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:28:15 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:25:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:25:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:24:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:23:15 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:22:45 FAS8300-02       INFORMATIONAL unowned.disk.reminder: 1
+disks are currently unowned. Use the "disk assign" command to assign the disks
+to a system.
+11/20/2026 10:22:45 FAS8300-01       INFORMATIONAL unowned.disk.reminder: 1
+disks are currently unowned. Use the "disk assign" command to assign the disks
+to a system.
+11/20/2026 10:20:45 FAS8300-02       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:20:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:20:39 FAS8300-01       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:20:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:19:15 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:18:15 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 10:15:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:15:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+FAS8300::*> event log show -event *disk*
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 10:30:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:30:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:25:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:25:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:22:45 FAS8300-02       INFORMATIONAL unowned.disk.reminder: 1
+disks are currently unowned. Use the "disk assign" command to assign the disks
+to a system.
+11/20/2026 10:22:45 FAS8300-01       INFORMATIONAL unowned.disk.reminder: 1
+disks are currently unowned. Use the "disk assign" command to assign the disks
+to a system.
+11/20/2026 10:20:45 FAS8300-02       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:20:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:20:39 FAS8300-01       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 10:20:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:15:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:15:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:10:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:10:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:05:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:05:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:00:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 10:00:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 09:55:45 FAS8300-02       NOTICE        cf.disk.skipped: The disk
+0d.02.1 was skipped because it reported the status disk failed.
+11/20/2026 09:55:33 FAS8300-01       NOTICE        cf.disk.skipped: The disk
+FAS8300::*> lab start 8
+[LAB 8] 포트 링크 장애 -> LIF 이동 -> 복구   (영역: 네트워크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 포트 장애의 알림/LIF 이동을 확인하고 복구한다.
+상황: 직접 `set diag` -> `debug sim port-down -node FAS8300-01 -port a0a` 로 장애를
+    만듭니다.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> set diag
+Warning: These diagnostic commands are for use by NetApp personnel only.
+Do you want to continue? {y|n}: y
+FAS8300::*> debug sim port-down -node FAS8300-01 -port a0a
+Port a0a on FAS8300-01 is now DOWN.
+FAS8300::*> set admin
+FAS8300::> network port show -node FAS8300-01
+Node: FAS8300-01
+                       Broadcast                   Speed(Mbps) 
+Port      IPspace      Domain           Link   MTU Admin/Oper  
+--------- ------------ ---------------- ---- ----- ------------
+a0a       Default      Default          down  1500 auto/-
+a0b       Default      Default          up    1500 auto/10000
+e0c       Cluster      Cluster          up    9000 auto/10000
+e0d       Cluster      Cluster          up    9000 auto/10000
+4 entries were displayed.
+FAS8300::> networkt interface show -vserver NAS
+Error: "networkt" is not a recognized command
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-02    a0a     false
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> system health alert show
+              Node: FAS8300-01
+           Monitor: controller
+          Alert ID: SPLinkDownAlert
+          Resource: SP Config
+          Severity: Major
+   Indication Time: Fri Nov 20 10:53:51 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Service Processor in node FAS8300-01 has no network
+                    connectivity. The cable between the Wrench port on the
+                    controller and the ethernet switch is disconnected.
+   Possible Effect: You might not be able to use the Service Processor to
+                    remotely access, monitor, and troubleshoot your storage
+                    system.
+Corrective Actions: 1. Check the connection between the Wrench port and the
+                    ethernet switch.
+                    2. If the cable is properly connected, ensure that the
+                    Service Processor's ethernet interface is configured
+                    properly by executing the command "system service-processor
+                    network show".
+                    3. Check for network cable related issues.
+                    4. Contact the technical support if the alert persists.
+
+              Node: FAS8300-01
+           Monitor: node-connectivity
+          Alert ID: PortLinkDownAlert
+          Resource: a0a
+          Severity: Major
+   Indication Time: Fri Nov 20 12:26:12 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Network port a0a (data) on node FAS8300-01 has no link.
+   Possible Effect: Clients or cluster peers using this port lose connectivity.
+                    Data LIFs may have migrated to the partner node; cluster
+                    LIFs stay down.
+Corrective Actions: 1. Check the cable, SFP/transceiver and the switch port
+                    connected to this port.
+                    2. Run "network port show" to confirm the link state.
+                    3. Run "network interface show" and look for Is Home = false
+                    or up/down LIFs.
+                    4. After the link is restored, run "network interface
+                    revert" for migrated LIFs.
+FAS8300::> event log show -event *netif*
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 12:26:12 FAS8300-01       ERROR         netif.linkDown: Ethernet a0a:
+Link down, check cable.
+1 entry was displayed.
+FAS8300::> lab start 8
+[LAB 8] 포트 링크 장애 -> LIF 이동 -> 복구   (영역: 네트워크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 포트 장애의 알림/LIF 이동을 확인하고 복구한다.
+상황: 직접 `set diag` -> `debug sim port-down -node FAS8300-01 -port a0a` 로 장애를
+    만듭니다.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> set diag
+Warning: These diagnostic commands are for use by NetApp personnel only.
+Do you want to continue? {y|n}: y
+FAS8300::*> debug sim port-down -node FAS8300-01 -port a0a
+Port a0a on FAS8300-01 is now DOWN.
+FAS8300::*> set admin
+FAS8300::> network port show -node FAS8300-01
+Node: FAS8300-01
+                       Broadcast                   Speed(Mbps) 
+Port      IPspace      Domain           Link   MTU Admin/Oper  
+--------- ------------ ---------------- ---- ----- ------------
+a0a       Default      Default          down  1500 auto/-
+a0b       Default      Default          up    1500 auto/10000
+e0c       Cluster      Cluster          up    9000 auto/10000
+e0d       Cluster      Cluster          up    9000 auto/10000
+4 entries were displayed.
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-02    a0a     false
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> system health alert show
+              Node: FAS8300-01
+           Monitor: controller
+          Alert ID: SPLinkDownAlert
+          Resource: SP Config
+          Severity: Major
+   Indication Time: Fri Nov 20 14:58:50 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Service Processor in node FAS8300-01 has no network
+                    connectivity. The cable between the Wrench port on the
+                    controller and the ethernet switch is disconnected.
+   Possible Effect: You might not be able to use the Service Processor to
+                    remotely access, monitor, and troubleshoot your storage
+                    system.
+Corrective Actions: 1. Check the connection between the Wrench port and the
+                    ethernet switch.
+                    2. If the cable is properly connected, ensure that the
+                    Service Processor's ethernet interface is configured
+                    properly by executing the command "system service-processor
+                    network show".
+                    3. Check for network cable related issues.
+                    4. Contact the technical support if the alert persists.
+
+              Node: FAS8300-01
+           Monitor: node-connectivity
+          Alert ID: PortLinkDownAlert
+          Resource: a0a
+          Severity: Major
+   Indication Time: Fri Nov 20 15:19:08 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Network port a0a (data) on node FAS8300-01 has no link.
+   Possible Effect: Clients or cluster peers using this port lose connectivity.
+                    Data LIFs may have migrated to the partner node; cluster
+                    LIFs stay down.
+Corrective Actions: 1. Check the cable, SFP/transceiver and the switch port
+                    connected to this port.
+                    2. Run "network port show" to confirm the link state.
+                    3. Run "network interface show" and look for Is Home = false
+                    or up/down LIFs.
+                    4. After the link is restored, run "network interface
+                    revert" for migrated LIFs.
+FAS8300::> event log show -event *netif*
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 15:19:08 FAS8300-01       ERROR         netif.linkDown: Ethernet a0a:
+Link down, check cable.
+1 entry was displayed.
+FAS8300::> set diag
+Warning: These diagnostic commands are for use by NetApp personnel only.
+Do you want to continue? {y|n}: y
+FAS8300::*> debug sim port-up -node FAS8300-01 -port a0a
+Port a0a on FAS8300-01 is now UP. (Migrated LIFs stay put until you revert them.)
+FAS8300::*> set adin
+Error: the value "adin" is invalid for type <admin | advanced | diagnostic>
+FAS8300::*> set admin
+FAS8300::> network port show -node FAS8300-01
+Node: FAS8300-01
+                       Broadcast                   Speed(Mbps) 
+Port      IPspace      Domain           Link   MTU Admin/Oper  
+--------- ------------ ---------------- ---- ----- ------------
+a0a       Default      Default          up    1500 auto/10000
+a0b       Default      Default          up    1500 auto/10000
+e0c       Cluster      Cluster          up    9000 auto/10000
+e0d       Cluster      Cluster          up    9000 auto/10000
+4 entries were displayed.
+FAS8300::> network interface revert -vserver NAS -lif NAS01
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> system health alert show 
+              Node: FAS8300-01
+           Monitor: controller
+          Alert ID: SPLinkDownAlert
+          Resource: SP Config
+          Severity: Major
+   Indication Time: Fri Nov 20 14:58:50 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Service Processor in node FAS8300-01 has no network
+                    connectivity. The cable between the Wrench port on the
+                    controller and the ethernet switch is disconnected.
+   Possible Effect: You might not be able to use the Service Processor to
+                    remotely access, monitor, and troubleshoot your storage
+                    system.
+Corrective Actions: 1. Check the connection between the Wrench port and the
+                    ethernet switch.
+                    2. If the cable is properly connected, ensure that the
+                    Service Processor's ethernet interface is configured
+                    properly by executing the command "system service-processor
+                    network show".
+                    3. Check for network cable related issues.
+                    4. Contact the technical support if the alert persists.
+FAS8300::> lab check
+Criterion                  Result
+-------------------------- ------
+netif.linkDown 이벤트 발생 PASS
+NAS01 홈                   PASS
+PortLinkDownAlert 없음     PASS
+RESULT: LAB 8 COMPLETE (힌트 사용 0회)
+FAS8300::> network interface revert -vserver NAS -lif N2_cloud
+FAS8300::> network interface show -vserver NAS
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-02    a0b     true
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+4 entries were displayed.
+FAS8300::> system health alert show 
+              Node: FAS8300-01
+           Monitor: controller
+          Alert ID: SPLinkDownAlert
+          Resource: SP Config
+          Severity: Major
+   Indication Time: Fri Nov 20 14:58:50 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Service Processor in node FAS8300-01 has no network
+                    connectivity. The cable between the Wrench port on the
+                    controller and the ethernet switch is disconnected.
+   Possible Effect: You might not be able to use the Service Processor to
+                    remotely access, monitor, and troubleshoot your storage
+                    system.
+Corrective Actions: 1. Check the connection between the Wrench port and the
+                    ethernet switch.
+                    2. If the cable is properly connected, ensure that the
+                    Service Processor's ethernet interface is configured
+                    properly by executing the command "system service-processor
+                    network show".
+                    3. Check for network cable related issues.
+                    4. Contact the technical support if the alert persists.
+FAS8300::> system service-processor network show
+                       Address
+Node       Status      Family   Link State  IP Address    Netmask       Gateway
+---------- ----------- -------- ----------- ------------- ------------- -------------
+FAS8300-01 online      IPv4     down        -             -             -
+FAS8300-02 online      IPv4     up          1.1.1.21      255.255.255.0 1.1.1.1
+2 entries were displayed.
+FAS8300::> system service-processor network modify -node FAS8300-01 -address-family IPv4 -dhcp none -ip-address 1.1.1.20 -netmask 255.255.255.0 -gateway 1.1.1.1
+FAS8300::> system service-processor network show
+                       Address
+Node       Status      Family   Link State  IP Address    Netmask       Gateway
+---------- ----------- -------- ----------- ------------- ------------- -------------
+FAS8300-01 online      IPv4     up          1.1.1.20      255.255.255.0 1.1.1.1
+FAS8300-02 online      IPv4     up          1.1.1.21      255.255.255.0 1.1.1.1
+2 entries were displayed.
+FAS8300::> system health alert show 
+There are no entries matching your query.
+FAS8300::> lab start 9
+[LAB 9] 스냅샷 정리   (영역: 용량)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: DANAS 스냅샷을 정리해 용량을 확보한다.
+상황: DANAS 스냅샷 영역 68%.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> volume snapshot show -volume DANAS
+Vserver    Volume   Snapshot                      Size Created             Owners
+---------- -------- ------------------------ --------- ------------------- ----------
+NAS        DANAS    daily.2026-11-16_0010       1.50GB 2026-11-16 15:29:08 -
+NAS        DANAS    daily.2026-11-17_0010       3.00GB 2026-11-17 15:29:08 -
+NAS        DANAS    daily.2026-11-18_0010       4.50GB 2026-11-18 15:29:08 -
+NAS        DANAS    daily.2026-11-19_0010       6.00GB 2026-11-19 15:29:08 -
+4 entries were displayed.
+FAS8300::> df -g
+Filesystem                             total       used      avail capacity  Mounted on             Vserver
+/vol/vol0/                            1286GB       44GB     1242GB       3%  ---                    FAS8300-01
+/vol/vol0/.snapshot                     67GB        3GB       64GB       4%  ---                    FAS8300-01
+/vol/vol0/                            1286GB       43GB     1243GB       3%  ---                    FAS8300-02
+/vol/vol0/.snapshot                     67GB        3GB       64GB       4%  ---                    FAS8300-02
+/vol/ADMINNAS/                         480GB      302GB      178GB      62%  /ADMINNAS              NAS
+/vol/ADMINNAS/.snapshot                120GB       18GB      102GB      15%  /ADMINNAS/.snapshot    NAS
+/vol/ADMINNAS_clone_273/               480GB      247GB      233GB      51%  /CLONEADMIN1           NAS
+/vol/ADMINNAS_clone_273/.snapshot      120GB        0GB      120GB       0%  /CLONEADMIN1/.snapshot NAS
+/vol/ADMINNAS_clone_959/               480GB      251GB      229GB      52%  /CLONEADMIN            NAS
+/vol/ADMINNAS_clone_959/.snapshot      120GB        0GB      120GB       0%  /CLONEADMIN/.snapshot  NAS
+/vol/ADMINNAS_dst/                     500GB      302GB      198GB      60%  ---                    NAS_DR
+/vol/ADMINNAS_dst/.snapshot              0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/APP_BAK1/                        1900GB      897GB     1003GB      47%  /APP_BAK1              NAS
+/vol/APP_BAK1/.snapshot                100GB        0GB      100GB       0%  /APP_BAK1/.snapshot    NAS
+/vol/APP_BAK1_dst/                    1950GB      897GB     1053GB      46%  ---                    NAS_DR
+/vol/APP_BAK1_dst/.snapshot              0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/CALLWAS/                          540GB      393GB      147GB      72%  /CALLWAS               NAS
+/vol/CALLWAS/.snapshot                  60GB        0GB       60GB       0%  /CALLWAS/.snapshot     NAS
+/vol/CALLWAS_dst/                      550GB      393GB      157GB      71%  ---                    NAS_DR
+/vol/CALLWAS_dst/.snapshot               0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/CATANAS/                         5900GB     5703GB      197GB      96%  /CATANAS               NAS
+/vol/CATANAS/.snapshot                 655GB        0GB      655GB       0%  /CATANAS/.snapshot     NAS
+/vol/CATANAS1/                        4136GB      112GB     4024GB       2%  /CATANAS1              NAS
+/vol/CATANAS1/.snapshot                459GB        0GB      459GB       0%  /CATANAS1/.snapshot    NAS
+/vol/CFSource1/                        190GB       21GB      169GB      11%  /CFSource1             NAS
+/vol/CFSource1/.snapshot                10GB        0GB       10GB       0%  /CFSource1/.snapshot   NAS
+/vol/DANAS/                            200GB       79GB      121GB      39%  /DANAS                 NAS
+/vol/DANAS/.snapshot                    22GB       15GB        7GB      68%  /DANAS/.snapshot       NAS
+/vol/DEVCI/                            500GB      117GB      383GB      23%  /DEVCI                 NAS
+/vol/DEVCI/.snapshot                     0GB        0GB        0GB       0%  /DEVCI/.snapshot       NAS
+/vol/FAXTRANSNAS/                     5120GB     1475GB     3645GB      28%  /FAXTRANSNAS           NAS
+/vol/FAXTRANSNAS/.snapshot            1280GB        0GB     1280GB       0%  /FAXTRANSNAS/.snapshot NAS
+/vol/JENNAS/                          1900GB      897GB     1003GB      47%  /JENNAS                NAS
+/vol/JENNAS/.snapshot                  100GB        0GB      100GB       0%  /JENNAS/.snapshot      NAS
+/vol/KMS_TEST/                           1GB        0GB        1GB       0%  /KMS_TEST              NAS
+/vol/KMS_TEST/.snapshot                  0GB        0GB        0GB       0%  /KMS_TEST/.snapshot    NAS
+/vol/METANAS/                          450GB      192GB      258GB      42%  /METANAS               NAS
+/vol/METANAS/.snapshot                  50GB        0GB       50GB       0%  /METANAS/.snapshot     NAS
+/vol/NAS_DR_root/                        1GB        0GB        1GB       0%  ---                    NAS_DR
+/vol/NAS_DR_root/.snapshot               0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/NAS_root/                           0GB        0GB        0GB       0%  /                      NAS
+/vol/NAS_root/.snapshot                  0GB        0GB        0GB       0%  //.snapshot            NAS
+/vol/NEWCALLWAS/                       500GB        0GB      500GB       0%  /NEWCALLWAS            NAS
+/vol/NEWCALLWAS/.snapshot               26GB        0GB       26GB       0%  /NEWCALLWAS/.snapshot  NAS
+/vol/REC/                             1035GB      629GB      406GB      60%  /REC                   NAS
+/vol/REC/.snapshot                     115GB        0GB      115GB       0%  /REC/.snapshot         NAS
+Filesystem                             total       used      avail capacity  Mounted on             Vserver
+/vol/SYSTEMNAS/                       8192GB     4858GB     3334GB      59%  /SYSTEMNAS             NAS
+/vol/SYSTEMNAS/.snapshot              2048GB        0GB     2048GB       0%  /SYSTEMNAS/.snapshot   NAS
+/vol/cloud/                          30740GB      508GB    30232GB       1%  /cloud                 NAS
+/vol/cloud/.snapshot                  1617GB      164GB     1453GB      10%  /cloud/.snapshot       NAS
+/vol/cloud1/                          2048GB        7GB     2041GB       0%  /cloud1                NAS
+/vol/cloud1/.snapshot                 2048GB        9GB     2039GB       0%  /cloud1/.snapshot      NAS
+/vol/data1/                            475GB      150GB      325GB      31%  /data1                 NAS
+/vol/data1/.snapshot                    25GB        5GB       20GB      20%  /data1/.snapshot       NAS
+/vol/imsi2_0727/                        50GB       10GB       40GB      20%  /imsi2_0727            NAS
+/vol/imsi2_0727/.snapshot                2GB        0GB        2GB       0%  /imsi2_0727/.snapshot  NAS
+/vol/imsi_0727/                        190GB       35GB      155GB      18%  /imsi_0727             NAS
+/vol/imsi_0727/.snapshot                10GB        0GB       10GB       0%  /imsi_0727/.snapshot   NAS
+58 entries were displayed.
+FAS8300::> volume snapshot delete -vserver NAS -volume DANS -snapshot daily.*
+Error: command failed: Snapshot "daily.*" not found in NAS:DANS.
+FAS8300::> volume snapshot delete -vserver NAS -volume DANAS -snapshot daily.*
+Warning: deleting snapshot(s) is irreversible (backup/DR copies may depend on them): daily.2026-11-16_0010, daily.2026-11-17_0010, daily.2026-11-18_0010, daily.2026-11-19_0010
+Do you want to continue? {y|n}: y
+[Job] 4 snapshot(s) deleted.
+FAS8300::> volume snapshot show -volume DANAS
+There are no entries matching your query.
+FAS8300::> df -g
+Filesystem                             total       used      avail capacity  Mounted on             Vserver
+/vol/vol0/                            1286GB       44GB     1242GB       3%  ---                    FAS8300-01
+/vol/vol0/.snapshot                     67GB        3GB       64GB       4%  ---                    FAS8300-01
+/vol/vol0/                            1286GB       43GB     1243GB       3%  ---                    FAS8300-02
+/vol/vol0/.snapshot                     67GB        3GB       64GB       4%  ---                    FAS8300-02
+/vol/ADMINNAS/                         480GB      302GB      178GB      62%  /ADMINNAS              NAS
+/vol/ADMINNAS/.snapshot                120GB       18GB      102GB      15%  /ADMINNAS/.snapshot    NAS
+/vol/ADMINNAS_clone_273/               480GB      247GB      233GB      51%  /CLONEADMIN1           NAS
+/vol/ADMINNAS_clone_273/.snapshot      120GB        0GB      120GB       0%  /CLONEADMIN1/.snapshot NAS
+/vol/ADMINNAS_clone_959/               480GB      251GB      229GB      52%  /CLONEADMIN            NAS
+/vol/ADMINNAS_clone_959/.snapshot      120GB        0GB      120GB       0%  /CLONEADMIN/.snapshot  NAS
+/vol/ADMINNAS_dst/                     500GB      302GB      198GB      60%  ---                    NAS_DR
+/vol/ADMINNAS_dst/.snapshot              0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/APP_BAK1/                        1900GB      897GB     1003GB      47%  /APP_BAK1              NAS
+/vol/APP_BAK1/.snapshot                100GB        0GB      100GB       0%  /APP_BAK1/.snapshot    NAS
+/vol/APP_BAK1_dst/                    1950GB      897GB     1053GB      46%  ---                    NAS_DR
+/vol/APP_BAK1_dst/.snapshot              0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/CALLWAS/                          540GB      393GB      147GB      72%  /CALLWAS               NAS
+/vol/CALLWAS/.snapshot                  60GB        0GB       60GB       0%  /CALLWAS/.snapshot     NAS
+/vol/CALLWAS_dst/                      550GB      393GB      157GB      71%  ---                    NAS_DR
+/vol/CALLWAS_dst/.snapshot               0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/CATANAS/                         5900GB     5703GB      197GB      96%  /CATANAS               NAS
+/vol/CATANAS/.snapshot                 655GB        0GB      655GB       0%  /CATANAS/.snapshot     NAS
+/vol/CATANAS1/                        4136GB      112GB     4024GB       2%  /CATANAS1              NAS
+/vol/CATANAS1/.snapshot                459GB        0GB      459GB       0%  /CATANAS1/.snapshot    NAS
+/vol/CFSource1/                        190GB       21GB      169GB      11%  /CFSource1             NAS
+/vol/CFSource1/.snapshot                10GB        0GB       10GB       0%  /CFSource1/.snapshot   NAS
+/vol/DANAS/                            200GB       79GB      121GB      39%  /DANAS                 NAS
+/vol/DANAS/.snapshot                    22GB        0GB       22GB       0%  /DANAS/.snapshot       NAS
+/vol/DEVCI/                            500GB      117GB      383GB      23%  /DEVCI                 NAS
+/vol/DEVCI/.snapshot                     0GB        0GB        0GB       0%  /DEVCI/.snapshot       NAS
+/vol/FAXTRANSNAS/                     5120GB     1475GB     3645GB      28%  /FAXTRANSNAS           NAS
+/vol/FAXTRANSNAS/.snapshot            1280GB        0GB     1280GB       0%  /FAXTRANSNAS/.snapshot NAS
+/vol/JENNAS/                          1900GB      897GB     1003GB      47%  /JENNAS                NAS
+/vol/JENNAS/.snapshot                  100GB        0GB      100GB       0%  /JENNAS/.snapshot      NAS
+/vol/KMS_TEST/                           1GB        0GB        1GB       0%  /KMS_TEST              NAS
+/vol/KMS_TEST/.snapshot                  0GB        0GB        0GB       0%  /KMS_TEST/.snapshot    NAS
+/vol/METANAS/                          450GB      192GB      258GB      42%  /METANAS               NAS
+/vol/METANAS/.snapshot                  50GB        0GB       50GB       0%  /METANAS/.snapshot     NAS
+/vol/NAS_DR_root/                        1GB        0GB        1GB       0%  ---                    NAS_DR
+/vol/NAS_DR_root/.snapshot               0GB        0GB        0GB       0%  ---                    NAS_DR
+/vol/NAS_root/                           0GB        0GB        0GB       0%  /                      NAS
+/vol/NAS_root/.snapshot                  0GB        0GB        0GB       0%  //.snapshot            NAS
+/vol/NEWCALLWAS/                       500GB        0GB      500GB       0%  /NEWCALLWAS            NAS
+/vol/NEWCALLWAS/.snapshot               26GB        0GB       26GB       0%  /NEWCALLWAS/.snapshot  NAS
+/vol/REC/                             1035GB      629GB      406GB      60%  /REC                   NAS
+/vol/REC/.snapshot                     115GB        0GB      115GB       0%  /REC/.snapshot         NAS
+FAS8300::> volume snapshot delete -vserver NAS -volume CATANAS -snapshot daily.*
+Error: command failed: Snapshot "daily.*" not found in NAS:CATANAS.
+FAS8300::> volume snapshot delete -vserver NAS -volume DANAS -snapshot daily.*
+Error: command failed: Snapshot "daily.*" not found in NAS:DANAS.
+FAS8300::> volume snapshot show -volume DANAS
+There are no entries matching your query.
+FAS8300::> volume snapshot delete -vserver NAS -volume CATANAS -snapshot daily.*
+Error: command failed: Snapshot "daily.*" not found in NAS:CATANAS.
+FAS8300::> volume snapshot delete -vserver NAS -volume DANAS -snapshot daily.*
+Error: command failed: Snapshot "daily.*" not found in NAS:DANAS.
+FAS8300::> lab start 9
+[LAB 9] 스냅샷 정리   (영역: 용량)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: DANAS 스냅샷을 정리해 용량을 확보한다.
+상황: DANAS 스냅샷 영역 68%.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> volume snapshot delete -vserver NAS -volume DANAS -snapshot daily.*
+Warning: deleting snapshot(s) is irreversible (backup/DR copies may depend on them): daily.2026-11-16_0010, daily.2026-11-17_0010, daily.2026-11-18_0010, daily.2026-11-19_0010
+Do you want to continue? {y|n}: y
+[Job] 4 snapshot(s) deleted.
+FAS8300::> volume snapshot delete -vserver NAS -volume CATANAS -snapshot daily.*
+Error: command failed: Snapshot "daily.*" not found in NAS:CATANAS.
+FAS8300::> lab start 10
+[LAB 10] HA 설정 누락 복구   (영역: HA/알림)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: HA 해제 상태를 복구한다.
+상황: 직접 `cluster ha modify -configured false` 로 문제를 만든 뒤 복구합니다.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> cluster ha modify -configured false
+Warning: disabling HA turns off automatic takeover. Do this only when directed by NetApp support.
+Do you want to continue? {y|n}: y
+FAS8300::> cluster ha show
+High Availability Configured: false
+FAS8300::> lab start 10
+[LAB 10] HA 설정 누락 복구   (영역: HA/알림)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: HA 해제 상태를 복구한다.
+상황: 직접 `cluster ha modify -configured false` 로 문제를 만든 뒤 복구합니다.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> cluster ha show
+High Availability Configured: true
+FAS8300::> cluster ha modify -configured false
+Warning: disabling HA turns off automatic takeover. Do this only when directed by NetApp support.
+Do you want to continue? {y|n}: y
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     false    HA not configured
+FAS8300-02     FAS8300-01     false    HA not configured
+2 entries were displayed.
+FAS8300::> cluster ha modify -configured true
+FAS8300::> cluster ha show
+High Availability Configured: true
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> lab start 11
+[LAB 11] 작업 전/후 점검 루틴   (영역: 기초)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 변경 전후 같은 점검 명령으로 비교한다.
+상황: 초기 상태.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> system node show
+Node         Health Eligibility Uptime         Model      Serial
+------------ ------ ----------- -------------- ---------- --------------
+FAS8300-01   true   true        187 days 04:12 FAS8300    721812000101
+FAS8300-02   true   true        187 days 04:09 FAS8300    721812000102
+2 entries were displayed.
+FAS8300::> system health subsystem show
+Subsystem           Health
+------------------- ------------------
+SAS-connect         ok
+Environment         ok
+Memory              ok
+Service-Processor   degraded
+Switch-Health       ok
+CIFS-NDO            ok
+Motherboard         ok
+IO                  ok
+MetroCluster        ok
+MetroCluster_Node   ok
+FHM-Switch          ok
+FHM-Bridge          ok
+SAS-connect_Cluster ok
+13 entries were displayed.
+FAS8300::> system health alert show
+              Node: FAS8300-01
+           Monitor: controller
+          Alert ID: SPLinkDownAlert
+          Resource: SP Config
+          Severity: Major
+   Indication Time: Fri Nov 20 15:13:55 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Service Processor in node FAS8300-01 has no network
+                    connectivity. The cable between the Wrench port on the
+                    controller and the ethernet switch is disconnected.
+   Possible Effect: You might not be able to use the Service Processor to
+                    remotely access, monitor, and troubleshoot your storage
+                    system.
+Corrective Actions: 1. Check the connection between the Wrench port and the
+                    ethernet switch.
+                    2. If the cable is properly connected, ensure that the
+                    Service Processor's ethernet interface is configured
+                    properly by executing the command "system service-processor
+                    network show".
+                    3. Check for network cable related issues.
+                    4. Contact the technical support if the alert persists.
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> storage aggregate sho
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> storage disk show -container-type spare|unassigned|broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> netork interface show
+Error: "netork" is not a recognized command
+FAS8300::> network interface show
+            Logical    Status     Network            Current       Current Is
+Vserver     Interface  Admin/Oper Address/Mask       Node          Port    Home
+----------- ---------- ---------- ------------------ ------------- ------- ----
+Cluster
+            FAS8300-01_clus1
+                       up/up      169.254.71.1/16    FAS8300-01    e0c     true
+            FAS8300-01_clus2
+                       up/up      169.254.120.40/16  FAS8300-01    e0d     true
+            FAS8300-02_clus1
+                       up/up      169.254.27.179/16  FAS8300-02    e0c     true
+            FAS8300-02_clus2
+                       up/up      169.254.144.20/16  FAS8300-02    e0d     true
+FAS8300
+            cluster_mgmt
+                       up/up      1.1.1.12/24        FAS8300-01    a0a     true
+            node_mgmt  up/up      1.1.1.13/24        FAS8300-02    a0a     true
+NAS
+            N1_cloud   up/up      1.1.2.10/24        FAS8300-01    a0b     true
+            N2_cloud   up/up      1.1.2.11/24        FAS8300-01    a0b     false
+            NAS01      up/up      1.1.1.10/24        FAS8300-01    a0a     true
+            NAS02      up/up      1.1.1.11/24        FAS8300-02    a0a     true
+10 entries were displayed.
+FAS8300::> event log show -severity alert|error
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+11/20/2026 15:33:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:32:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:28:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:27:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:23:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:22:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:19:55 FAS8300-02       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 15:19:49 FAS8300-01       ERROR
+diskown.AutoAssign.MultipleOwners: Automatic assigning failed for disk 0d.02.1
+(S/N W3Z1M03X) because the disks on the loop are owned by multiple systems.
+Automatic assigning failed for all unowned disks on this loop.
+11/20/2026 15:18:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:17:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:13:55 FAS8300-01       ALERT         hm.alert.raised: Alert Id =
+SPLinkDownAlert , Alerting Resource = SP Config raised by monitor controller
+11/20/2026 15:13:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:12:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:08:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:07:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:03:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 15:02:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 14:58:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 14:57:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 14:53:25 FAS8300-02       ERROR         sp.dhcp.failure: Service
+Processor cannot obtain network configuration using DHCP.
+11/20/2026 14:52:25 FAS8300-01       ERROR         sp.dhcp.failure: Service
+FAS8300::>    lab check
+Criterion      Result
+-------------- ------
+점검 명령 실행 PASS
+RESULT: LAB 11 COMPLETE (힌트 사용 0회)

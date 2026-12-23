@@ -1,0 +1,227 @@
+=~=~=~=~=~=~=~=~=~=~=~= ontap-sim log 2026.11.27 08:26:06
+=~=~=~=~=~=~=~=~=~=~=~=
+
+login: admin
+Password:
+******************************************************
+* This is a serial console session. Output from this *
+* session is mirrored on the SP console session.     *
+******************************************************
+FAS8300::> lab start 3
+[LAB 3] 디스크 장애 -> 스페어 -> 교체   (영역: 디스크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 디스크 장애 후 RAID 를 normal 로 복구한다.
+상황: 초기 상태에서 직접 장애를 만들고 복구합니다 (3-A 스페어 있음 / 3-B 스페어 없음).
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage disk show -container-type broken|unassigned
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1 entry was displayed.
+FAS8300::> storage disk fail -disk 1.1.15
+Warning: Disk 1.1.15 will be marked failed.
+Do you want to continue? {y|n}: y
+Notice: aggregate aggr2 is reconstructing onto 1.2.21; status is now "raid_dp, normal" (simulated).
+FAS8300::> storage disk show -container-type broken|unassigned
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.1.15               1.63TB     1  15 SAS     broken      -         FAS8300-02
+1.2.1                     -     2   1 SAS     unassigned  -         -
+2 entries were displayed.
+FAS8300::> storage disk show -fields disk,owner,container-type,shelf,bay,pool,raid-type
+Error: invalid argument "-fields"
+FAS8300::> storage aggregate show-spare-disks
+Error: "show-spare-disks" is not a recognized command
+FAS8300::> storage aggregate show spare
+There are no entries matching your query.
+FAS8300::> storage disk show -container-type broken|unassigned|spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.1.15               1.63TB     1  15 SAS     broken      -         FAS8300-02
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage disk assign -disk 1.1.15 -owner FAS8300-02
+Error: command failed: Disk 1.1.15 is already owned by FAS8300-02. Use -force to reassign.
+FAS8300::> storage disk assign -disk 1.1.15 -owner FAS8300-01
+Error: command failed: Disk 1.1.15 is already owned by FAS8300-02. Use -force to reassign.
+FAS8300::> storage disk assign -disk 1.1.15 -owner FAS8300-02
+Error: command failed: Disk 1.1.15 is already owned by FAS8300-02. Use -force to reassign.
+FAS8300::> storage aggregate show -aggregate aggr2
+Aggregate     Size Available Used% State    #Vols Nodes            RAID Status
+--------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr2      41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+1 entry was displayed.
+FAS8300::> storage aggregate show-spare-disks
+Error: "show-spare-disks" is not a recognized command
+FAS8300::> storage disk show -container-type broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.1.15               1.63TB     1  15 SAS     broken      -         FAS8300-02
+1 entry was displayed.
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> lab start 3
+[LAB 3] 디스크 장애 -> 스페어 -> 교체   (영역: 디스크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 디스크 장애 후 RAID 를 normal 로 복구한다.
+상황: 초기 상태에서 직접 장애를 만들고 복구합니다 (3-A 스페어 있음 / 3-B 스페어 없음).
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage disk fail -disk 1.1.15
+Warning: Disk 1.1.15 will be marked failed.
+Do you want to continue? {y|n}: y
+Notice: aggregate aggr2 is reconstructing onto 1.2.21; status is now "raid_dp, normal" (simulated).
+FAS8300::> storage disk removeowner -disk 1.1.15
+FAS8300::> storage disk show
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.0.0                1.63TB     0   0 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.0.1                1.63TB     0   1 SAS     aggregate   aggr1            FAS8300-01
+1.0.2                1.63TB     0   2 SAS     spare       Pool0            FAS8300-01
+1.0.3                1.63TB     0   3 SAS     aggregate   aggr1            FAS8300-01
+1.0.4                1.63TB     0   4 SAS     aggregate   aggr1            FAS8300-01
+1.0.5                1.63TB     0   5 SAS     aggregate   aggr1            FAS8300-01
+1.0.6                1.63TB     0   6 SAS     aggregate   aggr1            FAS8300-01
+1.0.7                1.63TB     0   7 SAS     aggregate   aggr1            FAS8300-01
+1.0.8                1.63TB     0   8 SAS     aggregate   aggr1            FAS8300-01
+1.0.9                1.63TB     0   9 SAS     aggregate   aggr1            FAS8300-01
+1.0.10               1.63TB     0  10 SAS     aggregate   aggr1            FAS8300-01
+1.0.11               1.63TB     0  11 SAS     aggregate   aggr1            FAS8300-01
+1.0.12               1.63TB     0  12 SAS     aggregate   aggr1            FAS8300-01
+1.0.13               1.63TB     0  13 SAS     aggregate   aggr1            FAS8300-01
+1.0.14               1.63TB     0  14 SAS     aggregate   aggr1            FAS8300-01
+1.0.15               1.63TB     0  15 SAS     aggregate   aggr1            FAS8300-01
+1.0.16               1.63TB     0  16 SAS     aggregate   aggr1            FAS8300-01
+1.0.17               1.63TB     0  17 SAS     aggregate   aggr1            FAS8300-01
+1.0.18               1.63TB     0  18 SAS     aggregate   aggr1            FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0            FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0            FAS8300-01
+1.0.21               1.63TB     0  21 SAS     aggregate   aggr1            FAS8300-01
+1.0.22               1.63TB     0  22 SAS     aggregate   aggr1            FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0            FAS8300-01
+1.1.0                1.63TB     1   0 SAS     aggregate   aggr1            FAS8300-01
+1.1.1                1.63TB     1   1 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.2                1.63TB     1   2 SAS     aggregate   aggr1            FAS8300-01
+1.1.3                1.63TB     1   3 SAS     aggregate   aggr1            FAS8300-01
+1.1.4                1.63TB     1   4 SAS     aggregate   aggr1            FAS8300-01
+1.1.5                1.63TB     1   5 SAS     aggregate   aggr1            FAS8300-01
+1.1.6                1.63TB     1   6 SAS     aggregate   aggr1            FAS8300-01
+1.1.7                1.63TB     1   7 SAS     aggregate   aggr1            FAS8300-01
+1.1.8                1.63TB     1   8 SAS     aggregate   aggr1            FAS8300-01
+1.1.9                1.63TB     1   9 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.10               1.63TB     1  10 SAS     aggregate   aggr1            FAS8300-01
+1.1.11               1.63TB     1  11 SAS     aggregate   aggr1            FAS8300-01
+1.1.12               1.63TB     1  12 SAS     aggregate   aggr2            FAS8300-02
+1.1.13               1.63TB     1  13 SAS     aggregate   aggr2            FAS8300-02
+1.1.14               1.63TB     1  14 SAS     aggregate   aggr2            FAS8300-02
+1.1.15                    -     1  15 SAS     unassigned  -                -
+1.1.16               1.63TB     1  16 SAS     aggregate   aggr2            FAS8300-02
+1.1.17               1.63TB     1  17 SAS     aggregate   aggr2            FAS8300-02
+1.1.18               1.63TB     1  18 SAS     aggregate   aggr2            FAS8300-02
+1.1.19               1.63TB     1  19 SAS     aggregate   aggr2            FAS8300-02
+1.1.20               1.63TB     1  20 SAS     aggregate   aggr2            FAS8300-02
+FAS8300::> 
+FAS8300::> storage disk show *1.1.15*
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.1.15                    -     1  15 SAS     unassigned  -         -
+1 entry was displayed.
+FAS8300::> storage disk show *.1.15*
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.1.15                    -     1  15 SAS     unassigned  -         -
+1 entry was displayed.
+FAS8300::> storage disk show *1.15*
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.1.15                    -     1  15 SAS     unassigned  -         -
+1 entry was displayed.
+FAS8300::> storage disk assign -disk 1.1.15 -owner FAS8300-02
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> storage disk show -container-type spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.2                1.63TB     0   2 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.1.15               1.63TB     1  15 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+7 entries were displayed.
+FAS8300::> storage disk show
+                     Usable           Disk    Container   Container       
+Disk                   Size Shelf Bay Type    Type        Name             Owner
+---------------- ---------- ----- --- ------- ----------- ---------------- ----------
+1.0.0                1.63TB     0   0 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.0.1                1.63TB     0   1 SAS     aggregate   aggr1            FAS8300-01
+1.0.2                1.63TB     0   2 SAS     spare       Pool0            FAS8300-01
+1.0.3                1.63TB     0   3 SAS     aggregate   aggr1            FAS8300-01
+1.0.4                1.63TB     0   4 SAS     aggregate   aggr1            FAS8300-01
+1.0.5                1.63TB     0   5 SAS     aggregate   aggr1            FAS8300-01
+1.0.6                1.63TB     0   6 SAS     aggregate   aggr1            FAS8300-01
+1.0.7                1.63TB     0   7 SAS     aggregate   aggr1            FAS8300-01
+1.0.8                1.63TB     0   8 SAS     aggregate   aggr1            FAS8300-01
+1.0.9                1.63TB     0   9 SAS     aggregate   aggr1            FAS8300-01
+1.0.10               1.63TB     0  10 SAS     aggregate   aggr1            FAS8300-01
+1.0.11               1.63TB     0  11 SAS     aggregate   aggr1            FAS8300-01
+1.0.12               1.63TB     0  12 SAS     aggregate   aggr1            FAS8300-01
+1.0.13               1.63TB     0  13 SAS     aggregate   aggr1            FAS8300-01
+1.0.14               1.63TB     0  14 SAS     aggregate   aggr1            FAS8300-01
+1.0.15               1.63TB     0  15 SAS     aggregate   aggr1            FAS8300-01
+1.0.16               1.63TB     0  16 SAS     aggregate   aggr1            FAS8300-01
+1.0.17               1.63TB     0  17 SAS     aggregate   aggr1            FAS8300-01
+1.0.18               1.63TB     0  18 SAS     aggregate   aggr1            FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0            FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0            FAS8300-01
+1.0.21               1.63TB     0  21 SAS     aggregate   aggr1            FAS8300-01
+1.0.22               1.63TB     0  22 SAS     aggregate   aggr1            FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0            FAS8300-01
+1.1.0                1.63TB     1   0 SAS     aggregate   aggr1            FAS8300-01
+1.1.1                1.63TB     1   1 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.2                1.63TB     1   2 SAS     aggregate   aggr1            FAS8300-01
+1.1.3                1.63TB     1   3 SAS     aggregate   aggr1            FAS8300-01
+1.1.4                1.63TB     1   4 SAS     aggregate   aggr1            FAS8300-01
+1.1.5                1.63TB     1   5 SAS     aggregate   aggr1            FAS8300-01
+1.1.6                1.63TB     1   6 SAS     aggregate   aggr1            FAS8300-01
+1.1.7                1.63TB     1   7 SAS     aggregate   aggr1            FAS8300-01
+1.1.8                1.63TB     1   8 SAS     aggregate   aggr1            FAS8300-01
+1.1.9                1.63TB     1   9 SAS     aggregate   aggr0_FAS8300_01 FAS8300-01
+1.1.10               1.63TB     1  10 SAS     aggregate   aggr1            FAS8300-01
+1.1.11               1.63TB     1  11 SAS     aggregate   aggr1            FAS8300-01
+1.1.12               1.63TB     1  12 SAS     aggregate   aggr2            FAS8300-02
+1.1.13               1.63TB     1  13 SAS     aggregate   aggr2            FAS8300-02
+1.1.14               1.63TB     1  14 SAS     aggregate   aggr2            FAS8300-02
+1.1.15               1.63TB     1  15 SAS     spare       Pool0            FAS8300-02
+1.1.16               1.63TB     1  16 SAS     aggregate   aggr2            FAS8300-02
+1.1.17               1.63TB     1  17 SAS     aggregate   aggr2            FAS8300-02
+1.1.18               1.63TB     1  18 SAS     aggregate   aggr2            FAS8300-02
+1.1.19               1.63TB     1  19 SAS     aggregate   aggr2            FAS8300-02
+1.1.20               1.63TB     1  20 SAS     aggregate   aggr2            FAS8300-02

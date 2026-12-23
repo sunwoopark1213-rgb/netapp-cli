@@ -1,0 +1,163 @@
+=~=~=~=~=~=~=~=~=~=~=~= ontap-sim log 2026.12.04 14:39:20
+=~=~=~=~=~=~=~=~=~=~=~=
+
+login: admin
+Password:
+******************************************************
+* This is a serial console session. Output from this *
+* session is mirrored on the SP console session.     *
+******************************************************
+FAS8300::> lab start 3
+[LAB 3] 디스크 장애 -> 스페어 -> 교체   (영역: 디스크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: 디스크 장애 후 RAID 를 normal 로 복구한다.
+상황: 초기 상태에서 직접 장애를 만들고 복구합니다 (3-A 스페어 있음 / 3-B 스페어 없음).
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
+FAS8300::> storage disk show -broken
+There are no entries matching your query.
+FAS8300::> storage disk fail -disk 1.0.5
+Warning: Disk 1.0.5 will be marked failed.
+Do you want to continue? {y|n}: y
+Notice: aggregate aggr1 is reconstructing onto 1.0.2; status is now "raid_dp, normal" (simulated).
+FAS8300::> storage disk show -container-type broken|unassigned|spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.5                1.63TB     0   5 SAS     broken      -         FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage disk show -disk 1.0.5 -instance
+Error: invalid argument "-instance"
+FAS8300::> storage disk show -raid
+Error: invalid argument "-raid"
+FAS8300::> event log show -event *raid*
+Time                Node             Severity      Event
+------------------- ---------------- ------------- -------------------------
+12/04/2026 14:41:25 FAS8300-01       NOTICE        raid.rg.recons.done:
+/aggr1/plex0/rg0: reconstruction completed for 0a.00.2
+12/04/2026 14:41:25 FAS8300-01       NOTICE        raid.rg.recons.start:
+/aggr1/plex0/rg0: starting reconstruction, using disk 0a.00.2
+12/04/2026 14:41:25 FAS8300-01       ERROR         raid.aggr.degraded: Aggregate
+aggr1 is degraded because disk 0a.00.5 failed.
+12/04/2026 01:40:17 FAS8300-01       NOTICE
+raid.disk.timeout.recovery.read.err: Read error on Disk
+/aggr1/plex0/rg1/0a.00.14 Shelf 0 Bay 14 [NETAPP   X343_TA15E1T8A10 NA00] S/N
+[70K0A0NLF4VR], block #12346550 during aggressive timeout recovery
+4 entries were displayed.
+FAS8300::> storage disk removeowner -disk 1.0.5
+FAS8300::> storage disk assign -disk 1.0.5 -owner FAS8300-02
+FAS8300::> storage aggregate show -aggregate aggr2
+Aggregate     Size Available Used% State    #Vols Nodes            RAID Status
+--------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr2      41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+1 entry was displayed.
+FAS8300::> storage disk show -container-type broken|unassigned|spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.5                1.63TB     0   5 SAS     spare       Pool0     FAS8300-02
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> storage disk assign -disk 1.0.5 -owner FAS8300-01
+Error: command failed: Disk 1.0.5 is already owned by FAS8300-02. Use -force to reassign.
+FAS8300::> storage disk removeowner -disk 1.0.5
+FAS8300::> storage disk assign -disk 1.0.5 -owner FAS8300-01
+FAS8300::> storage disk show -container-type broken|unassigned|spare
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.5                1.63TB     0   5 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.
+FAS8300::> system node show
+Node         Health Eligibility Uptime         Model      Serial
+------------ ------ ----------- -------------- ---------- --------------
+FAS8300-01   true   true        187 days 04:21 FAS8300    721812000101
+FAS8300-02   true   true        187 days 04:18 FAS8300    721812000102
+2 entries were displayed.
+FAS8300::> system health subsystem show
+Subsystem           Health
+------------------- ------------------
+SAS-connect         ok
+Environment         ok
+Memory              ok
+Service-Processor   degraded
+Switch-Health       ok
+CIFS-NDO            ok
+Motherboard         ok
+IO                  ok
+MetroCluster        ok
+MetroCluster_Node   ok
+FHM-Switch          ok
+FHM-Bridge          ok
+SAS-connect_Cluster ok
+13 entries were displayed.
+FAS8300::> system health alert show
+              Node: FAS8300-01
+           Monitor: controller
+          Alert ID: SPLinkDownAlert
+          Resource: SP Config
+          Severity: Major
+   Indication Time: Fri Dec 04 14:20:47 2026
+          Suppress: false
+       Acknowledge: false
+    Probable Cause: Service Processor in node FAS8300-01 has no network
+                    connectivity. The cable between the Wrench port on the
+                    controller and the ethernet switch is disconnected.
+   Possible Effect: You might not be able to use the Service Processor to
+                    remotely access, monitor, and troubleshoot your storage
+                    system.
+Corrective Actions: 1. Check the connection between the Wrench port and the
+                    ethernet switch.
+                    2. If the cable is properly connected, ensure that the
+                    Service Processor's ethernet interface is configured
+                    properly by executing the command "system service-processor
+                    network show".
+                    3. Check for network cable related issues.
+                    4. Contact the technical support if the alert persists.
+FAS8300::> storage failover show
+                             Takeover          
+Node           Partner        Possible State Description  
+-------------- -------------- -------- -------------------------------------
+FAS8300-01     FAS8300-02     true     Connected to FAS8300-02
+FAS8300-02     FAS8300-01     true     Connected to FAS8300-01
+2 entries were displayed.
+FAS8300::> storage aggregate show
+Aggregate            Size Available Used% State    #Vols Nodes            RAID Status
+---------------- -------- --------- ----- ------- ------ ---------------- ---------------
+aggr0_FAS8300_01   1.40TB   69.34GB   95% online       1 FAS8300-01       raid_dp, normal
+aggr0_FAS8300_02   1.40TB   69.35GB   95% online       1 FAS8300-02       raid_dp, normal
+aggr1             41.18TB    5.68TB   86% online       9 FAS8300-01       raid_dp, normal
+aggr2             41.18TB    3.97TB   90% online      18 FAS8300-02       raid_dp, normal
+4 entries were displayed.
+FAS8300::> storage disk show -container-type spare|unassigned|broken
+                     Usable           Disk    Container   Container
+Disk                   Size Shelf Bay Type    Type        Name      Owner
+---------------- ---------- ----- --- ------- ----------- --------- ----------
+1.0.5                1.63TB     0   5 SAS     spare       Pool0     FAS8300-01
+1.0.19               1.63TB     0  19 SAS     spare       Pool0     FAS8300-01
+1.0.20               1.63TB     0  20 SAS     spare       Pool0     FAS8300-01
+1.0.23               1.63TB     0  23 SAS     spare       Pool0     FAS8300-01
+1.2.1                     -     2   1 SAS     unassigned  -         -
+1.2.21               1.63TB     2  21 SAS     spare       Pool0     FAS8300-02
+1.2.22               1.63TB     2  22 SAS     spare       Pool0     FAS8300-02
+1.2.23               1.63TB     2  23 SAS     spare       Pool0     FAS8300-02
+8 entries were displayed.

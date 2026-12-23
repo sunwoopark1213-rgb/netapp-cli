@@ -1,0 +1,15 @@
+=~=~=~=~=~=~=~=~=~=~=~= ontap-sim log 2026.11.19 13:49:17
+=~=~=~=~=~=~=~=~=~=~=~=
+
+login: admin
+Password:
+******************************************************
+* This is a serial console session. Output from this *
+* session is mirrored on the SP console session.     *
+******************************************************
+FAS8300::> lab start 1
+[LAB 1] 미할당 디스크를 spare 로   (영역: 디스크)
+※ 클러스터가 초기 상태로 되돌려진 뒤 이 실습의 장애가 주입되었습니다.
+목표: unassigned 디스크 1.2.1 을 FAS8300-02 spare 로 만든다.
+상황: 1.2.1 이 unassigned, diskown.AutoAssign.MultipleOwners 이벤트 반복.
+다음: "lab steps" (단계), "lab hint" (힌트), "lab check" (판정), "lab info" (정상 기준/위험 조건)
